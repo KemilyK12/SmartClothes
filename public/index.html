@@ -1,20 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>SmartClothes | Estilo Atemporal</title>
-
-    <link rel="stylesheet" href="./css/style.css">
+    <title>SmartClothes | Elegância Atemporal</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-
 <body>
 
-    <!-- CABEÇALHO -->
-    <header class="cabecalho">
+    <div class="barra-superior">
+        ELEGÂNCIA EM CADA DETALHE
+    </div>
 
+    <header class="cabecalho">
         <a href="/" class="logo">SMART<span>CLOTHES</span></a>
 
         <nav class="menu">
@@ -24,94 +22,151 @@
         </nav>
 
         <div class="acoes">
-    <a href="/pages/login.html" id="link-perfil">Entrar</a>
-    <a href="/pages/carrinho.html">Sacola</a>
-    </div>
-
+            <a href="/pages/login.html" id="link-perfil">Entrar</a>
+            <a href="/pages/carrinho.html">Sacola</a>
+        </div>
     </header>
 
-
-    <!-- CARROSSEL -->
     <main>
 
-        <section class="carrossel" id="inicio">
+        <!-- Carrossel com parallax -->
+        <section class="hero-parallax carrossel" id="inicio">
 
-            <div class="slide ativo">
-                <div class="slide-texto">
-                    <span>SMARTCLOTHES COLLECTION</span>
-                    <h1>O clássico nunca sai de moda.</h1>
-                    <p>Peças atemporais para quem valoriza cada detalhe.</p>
-                    <a href="#colecao" class="botao">Descobrir coleção</a>
+            <div class="slide slide-1 ativo">
+                <div class="hero-overlay"></div>
+
+                <div class="hero-conteudo">
+                    <span>SMARTCLOTHES — COLLECTION 2026</span>
+
+                    <h1>O luxo está<br>na simplicidade.</h1>
+
+                    <p>
+                        Uma nova perspectiva sobre o estilo clássico.
+                        Peças criadas para transcender tendências.
+                    </p>
+
+                    <a href="#colecao" class="botao-hero">
+                        EXPLORAR COLEÇÃO
+                    </a>
                 </div>
-
-                <img src="./images/blazer.jpg" alt="Blazer clássico">
             </div>
 
-            <div class="slide">
-                <div class="slide-texto">
-                    <span>ESSÊNCIA E ELEGÂNCIA</span>
-                    <h1>Vista sua melhor versão.</h1>
-                    <p>Elegância que vai além das tendências.</p>
-                    <a href="#colecao" class="botao">Ver coleção</a>
-                </div>
+            <div class="slide slide-2">
+                <div class="hero-overlay"></div>
 
-                <img src="./images/camisa_social.jpg" alt="Camisa social">
-            </div>
-
-            <div class="slide">
-                <div class="slide-texto">
+                <div class="hero-conteudo">
                     <span>ESTILO ATEMPORAL</span>
-                    <h1>Detalhes fazem a diferença.</h1>
-                    <p>Encontre peças que combinam com você.</p>
-                    <a href="#colecao" class="botao">Comprar agora</a>
-                </div>
 
-                <img src="./images/polo.jpg" alt="Polo clássica">
+                    <h1>Elegância em<br>cada detalhe.</h1>
+
+                    <p>
+                        Tradição e modernidade em uma coleção
+                        que valoriza a autenticidade.
+                    </p>
+
+                    <a href="#colecao" class="botao-hero">
+                        DESCOBRIR COLEÇÃO
+                    </a>
+                </div>
             </div>
 
-            <button class="seta anterior" id="anterior" aria-label="Slide anterior">
+            <div class="slide slide-3">
+                <div class="hero-overlay"></div>
+
+                <div class="hero-conteudo">
+                    <span>ALFAIATARIA SMARTCLOTHES</span>
+
+                    <h1>O clássico<br>nunca sai de moda.</h1>
+
+                    <p>
+                        Peças sofisticadas para todos os momentos.
+                        Conforto, qualidade e personalidade.
+                    </p>
+
+                    <a href="#colecao" class="botao-hero">
+                        COMPRAR AGORA
+                    </a>
+                </div>
+            </div>
+
+            <button class="seta anterior" id="anterior"
+                aria-label="Slide anterior">
                 &#10094;
             </button>
 
-            <button class="seta proximo" id="proximo" aria-label="Próximo slide">
+            <button class="seta proximo" id="proximo"
+                aria-label="Próximo slide">
                 &#10095;
             </button>
 
             <div class="indicadores">
-                <button class="indicador ativo" data-slide="0" aria-label="Slide 1"></button>
-                <button class="indicador" data-slide="1" aria-label="Slide 2"></button>
-                <button class="indicador" data-slide="2" aria-label="Slide 3"></button>
+                <button class="indicador ativo" aria-label="Slide 1"></button>
+                <button class="indicador" aria-label="Slide 2"></button>
+                <button class="indicador" aria-label="Slide 3"></button>
             </div>
 
         </section>
 
+        <!-- Introdução -->
+        <section class="introducao" id="masculino">
 
-        <!-- CATEGORIAS -->
-        <section class="categorias" id="masculino">
+            <span class="etiqueta">NOSSA ESSÊNCIA</span>
 
-            <div class="titulo-secao">
-                <span>EXPLORE</span>
-                <h2>Encontre seu estilo</h2>
-            </div>
+            <h2>
+                Estilo não é sobre seguir tendências.<br>
+                É sobre criar sua própria identidade.
+            </h2>
 
-            <div class="categorias-lista">
-                <a href="#colecao">Camisas</a>
-                <a href="#colecao">Polos</a>
-                <a href="#colecao">Blazers</a>
-                <a href="#colecao">Calças</a>
-                <a href="#colecao">Calçados</a>
-            </div>
+            <p>
+                Na SmartClothes, tradição e modernidade se encontram
+                em peças que valorizam a elegância, o conforto
+                e a autenticidade.
+            </p>
 
         </section>
 
+        <!-- Categorias -->
+        <section class="categorias-editoriais">
 
-        <!-- PRODUTOS -->
+            <a href="#colecao" class="categoria-editorial">
+                <img src="/images/blazer.jpg" alt="Blazers clássicos">
+
+                <div>
+                    <span>01 / COLEÇÃO</span>
+                    <h3>Alfaiataria</h3>
+                    <p>Explorar peças →</p>
+                </div>
+            </a>
+
+            <a href="#colecao" class="categoria-editorial">
+                <img src="/images/camisa_social.jpg" alt="Camisas sociais">
+
+                <div>
+                    <span>02 / COLEÇÃO</span>
+                    <h3>Essenciais</h3>
+                    <p>Explorar peças →</p>
+                </div>
+            </a>
+
+            <a href="#colecao" class="categoria-editorial">
+                <img src="/images/polo.jpg" alt="Polos clássicas">
+
+                <div>
+                    <span>03 / COLEÇÃO</span>
+                    <h3>Casual Clássico</h3>
+                    <p>Explorar peças →</p>
+                </div>
+            </a>
+
+        </section>
+
+        <!-- Produtos do MySQL -->
         <section class="produtos" id="colecao">
 
             <div class="titulo-secao">
-                <span>NOSSA SELEÇÃO</span>
+                <span>CURADORIA SMARTCLOTHES</span>
                 <h2>Peças em destaque</h2>
-                <p>Descubra nossa coleção.</p>
+                <p>Uma seleção de clássicos para o seu guarda-roupa.</p>
             </div>
 
             <div id="lista-produtos" class="lista-produtos">
@@ -120,19 +175,27 @@
 
         </section>
 
+        <!-- Segundo parallax -->
+        <section class="manifesto-parallax">
+
+            <div class="manifesto-conteudo">
+                <span>THE ART OF DRESSING WELL</span>
+                <h2>Elegância que permanece.</h2>
+                <p>O verdadeiro estilo nunca sai de moda.</p>
+            </div>
+
+        </section>
+
     </main>
 
-
-    <!-- RODAPÉ -->
     <footer class="rodape">
         <h2>SMARTCLOTHES</h2>
         <p>O verdadeiro estilo nunca sai de moda.</p>
         <span>© 2026 SmartClothes</span>
     </footer>
 
-
-   <script src="./js/config.js"></script>
-    <script src="./js/inicio.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/inicio.js"></script>
 
 </body>
 </html>
