@@ -5,7 +5,7 @@ export function listar(req, res) {
         if (err) {
             return res.status(500).json({ erro: "Erro ao listar produtos", detalhes: err.message });
         }
-        res.json(resultados);
+        res.status(200).json(resultados);
     });
 }
 
@@ -18,7 +18,7 @@ export function buscarPorId(req, res) {
         if (resultados.length === 0) {
             return res.status(404).json({ erro: "Produto não encontrado" });
         }
-        res.json(resultados[0]);
+        res.status(200).json(resultados[0]);
     });
 }
 
@@ -42,7 +42,7 @@ export function atualizar(req, res) {
         if (resultado.affectedRows === 0) {
             return res.status(404).json({ erro: "Produto não encontrado" });
         }
-        res.json({ mensagem: "Produto atualizado com sucesso" });
+        res.status(200).json({ mensagem: "Produto atualizado com sucesso" });
     });
 }
 
@@ -58,6 +58,6 @@ export function excluir(req, res) {
         if (resultado.affectedRows === 0) {
             return res.status(404).json({ erro: "Produto não encontrado" });
         }
-        res.json({ mensagem: "Produto excluído com sucesso" });
+        res.status(200).json({ mensagem: "Produto excluído com sucesso" });
     });
 }
