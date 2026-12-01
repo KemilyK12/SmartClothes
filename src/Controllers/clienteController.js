@@ -1,11 +1,10 @@
-
 import * as ClienteModel from "../Models/clienteModel.js";
 import { scrypt, randomBytes, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 
 const gerarHash = promisify(scrypt);
 
-
+// Listar clientes
 export function listar(req, res) {
     ClienteModel.listar((err, resultados) => {
         if (err) {
@@ -14,13 +13,14 @@ export function listar(req, res) {
                 detalhes: err.message
             });
         }
-        res.status(200).json(resultados);
 
-        res.json(resultados);
+        const clientes = resultados.map(({ senha_hash, ...cliente }) => cliente);
+
+        return res.status(200).json(clientes);
     });
 }
 
-
+// Buscar cliente por ID
 export function buscarPorId(req, res) {
     const { id } = req.params;
 
@@ -37,14 +37,14 @@ export function buscarPorId(req, res) {
                 erro: "Cliente não encontrado"
             });
         }
-        res.status(200).json(resultados[0]);
 
-        res.json(resultados[0]);
+        const { senha_hash, ...cliente } = resultados[0];
 
+        return res.status(200).json(cliente);
     });
 }
 
-
+// Cadastrar cliente
 export async function criar(req, res) {
     const dados = req.body;
 
@@ -88,7 +88,7 @@ export async function criar(req, res) {
                 });
             }
 
-            res.status(201).json({
+            return res.status(201).json({
                 mensagem: "Cadastro realizado com sucesso!",
                 id_cliente: resultado.insertId,
                 nome: dadosCliente.nome,
@@ -99,16 +99,17 @@ export async function criar(req, res) {
     } catch (erro) {
         console.error("Erro no cadastro:", erro);
 
-        res.status(500).json({
+        return res.status(500).json({
             erro: "Não foi possível realizar o cadastro."
         });
     }
 }
 
+// Login
 export function login(req, res) {
     const { email, senha } = req.body;
 
-    if (!email || !senha) {
+    if (!email || !senha || typeof senha !== "string") {
         return res.status(400).json({
             erro: "Informe o e-mail e a senha."
         });
@@ -150,7 +151,7 @@ export function login(req, res) {
                 });
             }
 
-            res.json({
+            return res.status(200).json({
                 mensagem: "Login realizado com sucesso!",
                 cliente: {
                     id_cliente: cliente.id_cliente,
@@ -162,14 +163,14 @@ export function login(req, res) {
         } catch (erro) {
             console.error("Erro no login:", erro);
 
-            res.status(500).json({
+            return res.status(500).json({
                 erro: "Não foi possível realizar o login."
             });
         }
     });
 }
 
-
+// Atualizar cliente
 export function atualizar(req, res) {
     const { id } = req.params;
     const dados = req.body;
@@ -194,12 +195,13 @@ export function atualizar(req, res) {
             });
         }
 
-        res.json({
+        return res.status(200).json({
             mensagem: "Cliente atualizado com sucesso"
         });
     });
 }
 
+// Excluir cliente
 export function excluir(req, res) {
     const { id } = req.params;
 
@@ -217,7 +219,7 @@ export function excluir(req, res) {
             });
         }
 
-        res.json({
+        return res.status(200).json({
             mensagem: "Cliente excluído com sucesso"
         });
     });
